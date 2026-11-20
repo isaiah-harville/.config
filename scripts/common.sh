@@ -96,6 +96,7 @@ link_core_configs() {
     nvim
     vim
     wezterm
+    zellij
     zsh
   )
 

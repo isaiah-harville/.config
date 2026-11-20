@@ -1,18 +1,38 @@
+# Ignore everything in ~/.config except the folders and files below.
+# Each folder needs both lines: "!dir" un-ignores the folder and
+# "!dir/**" un-ignores the files inside it (otherwise "*" still matches them).
 *
 
-!aerospace
-!macos
-!nvim
-!sketchybar
-!tmux
-!vim
-!vscode
-!wezterm
-!zsh
-!zsh/**
-!starship.toml
-!setup.sh
+!.gitignore
 !README.md
+!setup.sh
+!starship.toml
 !treeignore
+
+!aerospace
+!aerospace/**
+!macos
+!macos/**
+!nvim
+!nvim/**
 !scripts
 !scripts/**
+!sketchybar
+!sketchybar/**
+!tmux
+!tmux/**
+!vim
+!vim/**
+!vscode
+!vscode/**
+!wezterm
+!wezterm/**
+!zellij
+!zellij/**
+!zsh
+!zsh/**
+
+.DS_Store
+
+# Machine-specific; changes whenever plugins update
+nvim/lazy-lock.json
