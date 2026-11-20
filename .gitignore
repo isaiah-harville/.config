@@ -1,11 +1,8 @@
 *
 
 !aerospace
-!bash
-!kitty
 !macos
 !nvim
-!pmy
 !sketchybar
 !tmux
 !vim
@@ -15,7 +12,6 @@
 !zsh/**
 !starship.toml
 !setup.sh
-!i3
 !README.md
 !treeignore
 !scripts

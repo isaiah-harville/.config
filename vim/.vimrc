@@ -13,5 +13,3 @@ call plug#end()
 autocmd BufNewFile,BufRead *.py setlocal tabstop=4 shiftwidth=4 softtabstop=4 expandtab
 let g:coc_global_extensions = ['coc-pyright']
 
-let g:rainbow_active = 1
-

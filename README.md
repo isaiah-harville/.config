@@ -1,6 +1,6 @@
 # Dotfiles
 
-Opinionated configs for terminals, editors, and window managers across macOS and Linux.
+Opinionated configs for WezTerm, zsh, tmux, and Neovim across macOS and Linux (plus AeroSpace on macOS).
 
 ## Quickstart (fresh machine)
 
@@ -31,18 +31,12 @@ cd ~/.config
 DOTFILES_INCLUDE_GIT=1 ./scripts/bootstrap-into-config.sh
 ```
 
-- Install Ubuntu graphical packages (requires Ubuntu + graphical session):
-
-```bash
-DOTFILES_INSTALL_UBUNTU_GUI=1 ./setup.sh
-```
-
 ## What the setup does
 
 - Symlinks configs from the repo into `~/.config` and key dotfiles like `~/.zshrc`, `~/.vimrc`, and `~/.tmux.conf`.
 - Backs up conflicting destinations before replacing links.
-- Installs shared tooling: Vim Plug, Starship, Zinit, and pmy (if Go is available).
-- On Ubuntu, installs common CLI packages. GUI packages install only when `DOTFILES_INSTALL_UBUNTU_GUI=1` and a graphical session is detected.
+- Installs shared tooling: Vim Plug and Starship. Zinit and its plugins are cloned by `.zshrc` the first time zsh starts.
+- On Ubuntu, installs common CLI packages.
 
 ## Script layout
 

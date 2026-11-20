@@ -42,13 +42,6 @@ run_as_root() {
   return 1
 }
 
-append_if_missing() {
-  local line="$1"
-  local file="$2"
-
-  grep -Fqx "$line" "$file" 2>/dev/null || echo "$line" >> "$file"
-}
-
 link_file() {
   local target="$1"
   local dest="$2"
@@ -90,7 +83,6 @@ link_core_configs() {
     "$DOTFILES_ROOT/vim/.vimrc" "$HOME/.vimrc"
     "$DOTFILES_ROOT/vim/.vim/coc-settings.json" "$HOME/.vim/coc-settings.json"
     "$DOTFILES_ROOT/tmux/.tmux.conf" "$HOME/.tmux.conf"
-    "$DOTFILES_ROOT/pmy" "$HOME/.pmy"
     "$DOTFILES_ROOT/treeignore" "$HOME/.treeignore"
     "$DOTFILES_ROOT/starship.toml" "$CONFIG_HOME/starship.toml"
   )
@@ -101,19 +93,9 @@ link_core_configs() {
 
   local -a config_dirs=(
     aerospace
-    bash
-    coc
-    fish
-    gtk-3.0
-    htop
-    i3
-    kitty
     nvim
-    stripe
-    uv
     vim
     wezterm
-    wireshark
     zsh
   )
 
@@ -148,55 +130,12 @@ install_starship() {
   curl -sS https://starship.rs/install.sh | sh -s -- --yes --bin-dir "$HOME/.local/bin"
 }
 
-ensure_starship_in_shell() {
-  append_if_missing 'eval "$(starship init zsh)"' "$HOME/.zshrc"
-}
-
-install_zinit() {
-  if have_cmd zinit; then
-    log "Zinit already installed"
-    return
-  fi
-
-  log "Installing Zinit..."
-  bash -c "$(curl -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/main/scripts/install.sh)" -- --unattended -y
-}
-
-install_pmy() {
-  if have_cmd pmy; then
-    log "pmy already installed"
-    return
-  fi
-
-  if ! have_cmd go; then
-    warn "Go not found; skipping pmy install"
-    return
-  fi
-
-  local gobin
-  gobin="$(go env GOBIN 2>/dev/null || true)"
-  if [ -z "$gobin" ]; then
-    gobin="$(go env GOPATH 2>/dev/null || true)"
-    gobin="${gobin:-$HOME/go}/bin"
-  fi
-
-  mkdir -p "$gobin"
-  log "Installing pmy to $gobin..."
-  GOBIN="$gobin" go install github.com/relastle/pmy@latest
-}
-
 install_shared_tools() {
   install_vim_plug
   install_starship
-  ensure_starship_in_shell
-  install_zinit
-  # install_pmy
+  # Zinit is bootstrapped by zsh/.zshrc on first shell start.
 }
 
 is_ubuntu() {
   [ -r /etc/os-release ] && grep -q '^ID=ubuntu' /etc/os-release
-}
-
-is_graphical_session() {
-  [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]
 }

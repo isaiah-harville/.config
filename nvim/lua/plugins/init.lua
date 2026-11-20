@@ -13,34 +13,6 @@ local plugins = {
         })
         vim.cmd.colorscheme("nordic")
     end,
-  --   "scottmckendry/cyberdream.nvim",
-  --   lazy = false,
-  --   priority = 100,
-  --   config = function()
-  --       require("cyberdream").setup({
-  --           variant = "default",
-  --           transparent = true,
-  --           borderless_pickers = false,
-  --           italic_comments = false,
-  --           saturation = 0.75
-  --       })
-  --       vim.cmd.colorscheme("cyberdream")
-  --   end,
-  --
-    -- "catppuccin/nvim",
-    -- name = "catppuccin",
-    -- config = function()
-    --   require("catppuccin").setup({
-    --     flavour = "macchiato", -- Options: latte, frappe, macchiato, mocha
-    --     integrations = {
-    --       treesitter = true,
-    --       cmp = true,
-    --       telescope = true,
-    --       nvimtree = true,
-    --     },
-    --   })
-    --   vim.cmd.colorscheme("catppuccin")
-    -- end,
   },
 }
 

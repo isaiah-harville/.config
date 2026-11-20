@@ -1,37 +1,38 @@
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 export EDITOR="nvim"
 export VISUAL="$EDITOR"
 
-# Mac Specific
-export PATH="/opt/local/bin:/opt/local/sbin:$PATH"  # MacPorts
-export PATH="$HOME/.cargo/bin:$PATH"
-export PATH="$HOME/.docker/bin:$PATH"
-export PATH="/usr/local/go/bin:$PATH"
+# PATH: entries are only added if the directory exists (the (N-/) qualifier),
+# so the same file works on macOS and Linux. Duplicates are dropped.
+typeset -U path
+path=(
+  $HOME/.local/bin(N-/)
+  $HOME/.cargo/bin(N-/)
+  $HOME/.docker/bin(N-/)
+  /usr/local/go/bin(N-/)          # Go tarball install (Linux)
+  /opt/homebrew/bin(N-/)          # Homebrew (Apple Silicon)
+  /opt/local/bin(N-/) /opt/local/sbin(N-/)  # MacPorts
+  /usr/local/bin(N-/)
+  $path
+)
 
 # fzf
 export FZF_DEFAULT_OPTS='--height 40% --tmux bottom --layout reverse --border top'
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+path=($BUN_INSTALL/bin(N-/) $path)
 
 # docker
 export DOCKER_BUILDKIT=1
 export COMPOSE_DOCKER_CLI_BUILD=1
 export BUILDX_BAKE_ENTITLEMENTS_FS=0
-export PATH="$HOME/.devcontainers/bin:$PATH"
+path=($HOME/.devcontainers/bin(N-/) $path)
 
 # Aliases
 [ -r "$HOME/.config/zsh/aliases.zsh" ] && source "$HOME/.config/zsh/aliases.zsh"
 
 # Starship
 eval "$(starship init zsh)"
-
-# pmy
-# export PMY_TRIGGER_KEY='^I'
-# if command -v pmy >/dev/null 2>&1; then
-#   eval "$(pmy init)"
-# fi
 
 # Helper functions
 tree() {  # run tree command with config
@@ -67,6 +68,9 @@ zinit light-mode for \
     zdharma-continuum/zinit-annex-rust
 
 autoload -Uz compinit && compinit
+
+# bun completions
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
 # NVM
 export NVM_DIR="$HOME/.nvm"
