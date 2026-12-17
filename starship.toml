@@ -19,8 +19,6 @@ $cmd_duration\
 $line_break\
 $character"""
 
-# $aws\ <- used to go after package
-
 add_newline = true
 palette = 'onedark'
 

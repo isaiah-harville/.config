@@ -19,7 +19,6 @@ return {
       float = { border = "rounded", source = true },
     })
 
-    -- Rust
     vim.lsp.config("rust_analyzer", {
       settings = {
         ["rust-analyzer"] = {
@@ -31,7 +30,6 @@ return {
     })
     vim.lsp.enable("rust_analyzer")
 
-    -- ruff
     vim.lsp.config("ruff", {
       init_options = {
         settings = { lineLength = 100 },
@@ -39,7 +37,6 @@ return {
     })
     vim.lsp.enable("ruff")
 
-    -- TypeScript / JavaScript / React
     local ts_inlay_hints = {
       inlayHints = {
         includeInlayParameterNameHints = "all",
@@ -53,19 +50,16 @@ return {
     })
     vim.lsp.enable("ts_ls")
 
-    -- Svelte / SvelteKit
     vim.lsp.config("svelte", {
       filetypes = { "svelte" },
     })
     vim.lsp.enable("svelte")
 
-    -- ESLint
     vim.lsp.config("eslint", {
       filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "svelte" },
     })
     vim.lsp.enable("eslint")
 
-    -- Swift
     vim.lsp.config("sourcekit", {
       cmd = { "sourcekit-lsp" },
       filetypes = { "swift", "objc", "objcpp" },
@@ -73,7 +67,6 @@ return {
     })
     vim.lsp.enable("sourcekit")
 
-    -- ty
     vim.lsp.config("ty", {
       cmd = { "ty", "server" },
       filetypes = { "python" },

@@ -9,7 +9,6 @@ return {
   config = function()
     local cmp = require("cmp")
 
-    -- General completion setup
     cmp.setup({
       mapping = cmp.mapping.preset.insert({
         ["<C-n>"] = cmp.mapping.select_next_item(),
@@ -23,20 +22,18 @@ return {
       }),
     })
 
-    -- Command-line completion setup
     cmp.setup.cmdline(":", {
       mapping = cmp.mapping.preset.cmdline(),
       sources = cmp.config.sources({
-        { name = "path" },     -- Complete file paths
-        { name = "cmdline" },  -- Complete commands
+        { name = "path" },
+        { name = "cmdline" },
       }),
     })
 
-    -- Search completion setup
     cmp.setup.cmdline({ "/", "?" }, {
       mapping = cmp.mapping.preset.cmdline(),
       sources = {
-        { name = "buffer" },   -- Search through buffer content
+        { name = "buffer" },
       },
     })
   end,

@@ -130,7 +130,6 @@ install_starship() {
 install_shared_tools() {
   install_vim_plug
   install_starship
-  # Zinit is bootstrapped by zsh/.zshrc on first shell start.
 }
 
 is_ubuntu() {

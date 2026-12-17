@@ -11,7 +11,7 @@ config.default_cursor_style = "SteadyBlock"
 config.font = wezterm.font('JetBrains Mono', { weight = "Bold" })
 config.harfbuzz_features = { "clig=0", "liga=0" }
 config.font_size = 13.0
-config.color_scheme = 'Catppuccin Macchiato' -- mocha, frappe, latte
+config.color_scheme = 'Catppuccin Macchiato'
 config.background = {
     {
         source = {
@@ -33,17 +33,13 @@ config.background = {
     },
 }
 
--- Switchback (and other TUIs) can tell Ctrl+Tab, Shift+Enter, etc. apart
 config.enable_kitty_keyboard = true
 config.keys = {
-    -- Ctrl+Tab / Ctrl+Shift+Tab: let Switchback switch its own tabs
     { key = 'Tab', mods = 'CTRL', action = wezterm.action.DisableDefaultAssignment },
     { key = 'Tab', mods = 'CTRL|SHIFT', action = wezterm.action.DisableDefaultAssignment },
 }
 
 if is_macos then
-    -- Cmd+V: fast paste from system clipboard into tmux/terminal
-    -- (Linux keeps WezTerm's default Ctrl+Shift+V)
     table.insert(config.keys, {
         key = 'v',
         mods = 'CMD',
