@@ -40,24 +40,16 @@ return {
     vim.lsp.enable("ruff")
 
     -- TypeScript / JavaScript / React
+    local ts_inlay_hints = {
+      inlayHints = {
+        includeInlayParameterNameHints = "all",
+        includeInlayPropertyDeclarationTypeHints = true,
+        includeInlayFunctionLikeReturnTypeHints = true,
+      },
+    }
     vim.lsp.config("ts_ls", {
       filetypes = { "typescript", "javascript", "typescriptreact", "javascriptreact" },
-      settings = {
-        typescript = {
-          inlayHints = {
-            includeInlayParameterNameHints = "all",
-            includeInlayPropertyDeclarationTypeHints = true,
-            includeInlayFunctionLikeReturnTypeHints = true,
-          },
-        },
-        javascript = {
-          inlayHints = {
-            includeInlayParameterNameHints = "all",
-            includeInlayPropertyDeclarationTypeHints = true,
-            includeInlayFunctionLikeReturnTypeHints = true,
-          },
-        },
-      },
+      settings = { typescript = ts_inlay_hints, javascript = ts_inlay_hints },
     })
     vim.lsp.enable("ts_ls")
 
