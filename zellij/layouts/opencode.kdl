@@ -1,10 +1,3 @@
-// ~/.config/zellij/layouts/opencode.kdl
-//
-// Startup layout: OpenCode on the left, a shell on the right.
-// `default_tab_template` wraps the content in zellij's tab-bar (top) and
-// status-bar (bottom); the tab's own split_direction="vertical" puts the two
-// content panes side by side.
-
 layout {
     default_tab_template {
         pane size=1 borderless=true {

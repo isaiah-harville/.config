@@ -8,39 +8,33 @@ path=(
   $HOME/.local/bin(N-/)
   $HOME/.cargo/bin(N-/)
   $HOME/.docker/bin(N-/)
-  /usr/local/go/bin(N-/)          # Go tarball install (Linux)
-  /opt/homebrew/bin(N-/)          # Homebrew (Apple Silicon)
-  /opt/local/bin(N-/) /opt/local/sbin(N-/)  # MacPorts
+  /usr/local/go/bin(N-/)
+  /opt/homebrew/bin(N-/)
+  /opt/local/bin(N-/) /opt/local/sbin(N-/)
   /usr/local/bin(N-/)
   $path
 )
 
-# fzf
 export FZF_DEFAULT_OPTS='--height 40% --tmux bottom --layout reverse --border top'
 
-# bun
 export BUN_INSTALL="$HOME/.bun"
 path=($BUN_INSTALL/bin(N-/) $path)
 
-# docker
 export DOCKER_BUILDKIT=1
 export COMPOSE_DOCKER_CLI_BUILD=1
 export BUILDX_BAKE_ENTITLEMENTS_FS=0
 path=($HOME/.devcontainers/bin(N-/) $path)
 
-# Aliases
 [ -r "$HOME/.config/zsh/aliases.zsh" ] && source "$HOME/.config/zsh/aliases.zsh"
 
-# Starship
 eval "$(starship init zsh)"
 
-# Helper functions
-tree() {  # run tree command with config
+tree() {
   local ignore=$(paste -d\| -s ~/.treeignore)
   command tree -I "$ignore" --prune "$@"
 }
 
-tmux-kill-detached() {  # kill all detached tmux sessions
+tmux-kill-detached() {
   tmux list-sessions -F '#{session_name} #{session_attached}' 2>/dev/null |
     awk '$2 == 0 {print $1}' |
     while read -r s; do
@@ -48,7 +42,6 @@ tmux-kill-detached() {  # kill all detached tmux sessions
     done
 }
 
-# Zinit
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 [ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
 [ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
@@ -69,14 +62,11 @@ zinit light-mode for \
 
 autoload -Uz compinit && compinit
 
-# bun completions
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
-# NVM
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
-# SSH agent stuff
 if [ -z "$SSH_AUTH_SOCK" ]; then
    RUNNING_AGENT="`ps -ax | grep 'ssh-agent -s' | grep -v grep | wc -l | tr -d '[:space:]'`"
    if [ "$RUNNING_AGENT" = "0" ]; then
@@ -98,8 +88,4 @@ if [[ "$OSTYPE" == darwin* ]] && [ -d "$HOME/.ssh" ]; then
 fi
 
 
-#### END OF VERSIONED CONFIG
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# bun completions
-[ -s "/Users/iharville/.bun/_bun" ] && source "/Users/iharville/.bun/_bun"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"

@@ -1,6 +1,6 @@
 # Dotfiles
 
-Opinionated configs for WezTerm, zsh, tmux, and Neovim across macOS and Linux (plus AeroSpace on macOS).
+Opinionated configs for WezTerm, zsh, tmux, and Neovim across macOS and Linux (plus [AeroSpace](https://github.com/nikitabobko/AeroSpace) on macOS).
 
 ## Quickstart (fresh machine)
 
@@ -40,8 +40,7 @@ DOTFILES_INCLUDE_GIT=1 ./scripts/bootstrap-into-config.sh
 
 ## Script layout
 
-- `setup.sh` – entrypoint that dispatches to the right OS script.
+- `setup.sh` – entrypoint: links configs, installs shared tools, then runs the step for the detected OS.
 - `scripts/bootstrap-into-config.sh` – merge a clone into an existing `~/.config` safely.
-- `scripts/setup-macos.sh` and `scripts/setup-linux.sh` – per-OS steps.
 - `scripts/common.sh` – helpers for linking and shared installs.
 - `macos/startup.sh` – optional macOS defaults; gated behind `APPLY_MACOS_DEFAULTS=1`.

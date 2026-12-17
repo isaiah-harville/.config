@@ -19,8 +19,6 @@ $cmd_duration\
 $line_break\
 $character"""
 
-# $aws\ <- used to go after package
-
 add_newline = true
 palette = 'onedark'
 
@@ -93,14 +91,12 @@ format = '[$symbol]($style)'
 [username]
 style_user = "bold skyblue"
 format = "[$user]($style)@"
-disabled = false
 show_always = true
 
 [hostname]
 ssh_only = false
 style    = "bold dimmed white"
 format   = "[$hostname]($style) "
-disabled = false
 
 [palettes.onedark]
 dark_blue='#61afef'
