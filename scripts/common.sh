@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-set -euo pipefail
 
 DOTFILES_ROOT="${DOTFILES_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -101,10 +100,7 @@ link_core_configs() {
   )
 
   for dir in "${config_dirs[@]}"; do
-    local source="$DOTFILES_ROOT/$dir"
-    if [ -d "$source" ]; then
-      link_file "$source" "$CONFIG_HOME/$dir"
-    fi
+    link_file "$DOTFILES_ROOT/$dir" "$CONFIG_HOME/$dir"
   done
 }
 
