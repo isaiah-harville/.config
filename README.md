@@ -1,6 +1,6 @@
 # Dotfiles
 
-Opinionated configs for WezTerm, zsh, tmux, and Neovim across macOS and Linux (plus AeroSpace on macOS).
+Opinionated configs for WezTerm, zsh, tmux, and Neovim across macOS and Linux (plus [AeroSpace](https://github.com/nikitabobko/AeroSpace) on macOS).
 
 ## Quickstart (fresh machine)
 
