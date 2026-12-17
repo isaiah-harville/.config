@@ -1,30 +1,50 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DOTFILES_ROOT="${DOTFILES_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/scripts/common.sh"
 
-normalize_os() {
-  local value="${1:-}"
-  case "$value" in
-    Darwin|darwin|mac|macos|Mac|MacOS) echo "macos" ;;
-    Linux|linux|ubuntu|Ubuntu|debian|Debian) echo "linux" ;;
-    *) echo "" ;;
-  esac
+install_linux_packages() {
+  if ! is_ubuntu; then
+    log "Non-Ubuntu Linux detected; skipping apt installs"
+    return
+  fi
+
+  if ! have_cmd apt-get; then
+    warn "apt-get not found; skipping package installs"
+    return
+  fi
+
+  if ! run_as_root apt-get update; then
+    warn "Unable to update apt cache; skipping package installs"
+    return
+  fi
+
+  run_as_root apt-get install -y fzf ripgrep xclip wl-clipboard || warn "Failed to install CLI packages"
 }
 
-selected_os="$(normalize_os "${DOTFILES_OS:-$(uname -s)}")"
+apply_macos_defaults() {
+  local defaults_script="$DOTFILES_ROOT/macos/startup.sh"
+  if ! flag_enabled "${APPLY_MACOS_DEFAULTS:-0}"; then
+    log "Skipping macOS defaults (set APPLY_MACOS_DEFAULTS=1 to run $defaults_script)"
+    return
+  fi
 
-if [ -z "$selected_os" ]; then
-  echo "[dotfiles] Unsupported or missing OS. Set DOTFILES_OS=macos or DOTFILES_OS=linux." >&2
-  exit 1
-fi
+  log "Applying macOS defaults..."
+  "$defaults_script"
+}
 
-target_script="$DOTFILES_ROOT/scripts/setup-${selected_os}.sh"
+case "${DOTFILES_OS:-$(uname -s)}" in
+  Darwin|darwin|mac|macos|Mac|MacOS) os=macos label=macOS os_step=apply_macos_defaults ;;
+  Linux|linux|ubuntu|Ubuntu|debian|Debian) os=linux label=Linux os_step=install_linux_packages ;;
+  *)
+    echo "[dotfiles] Unsupported or missing OS. Set DOTFILES_OS=macos or DOTFILES_OS=linux." >&2
+    exit 1
+    ;;
+esac
 
-if [ ! -x "$target_script" ]; then
-  echo "[dotfiles] Missing setup script for ${selected_os}: $target_script" >&2
-  exit 1
-fi
-
-echo "[dotfiles] Using ${selected_os} setup"
-exec "$target_script" "$@"
+log "Using $os setup"
+log "Running $label setup"
+link_core_configs
+install_shared_tools
+"$os_step"
+log "$label setup complete"

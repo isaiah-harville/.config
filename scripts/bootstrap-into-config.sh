@@ -8,14 +8,6 @@ SOURCE_ROOT="${DOTFILES_SOURCE_ROOT:-$DOTFILES_ROOT}"
 DEST_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
 BACKUP_SUFFIX=".pre-dotfiles.$(date +%Y%m%d%H%M%S)"
 
-log() {
-  printf "[dotfiles-bootstrap] %s\n" "$*"
-}
-
-warn() {
-  printf "[dotfiles-bootstrap] WARN: %s\n" "$*" >&2
-}
-
 if [ ! -d "$SOURCE_ROOT" ]; then
   warn "Source root does not exist: $SOURCE_ROOT"
   exit 1
